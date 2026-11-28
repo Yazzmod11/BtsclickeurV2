@@ -1,0 +1,148 @@
+/* Style commun BTSClickeur */
+:root { --fond:#0d1017; --carte:#171c26; --bord:#2b3342; --texte:#e8ecf3; --doux:#8f9bb0; --accent:#4cc9f0; --or:#ffc857; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 16px 40px; min-height: 100vh; text-align: center; color: var(--texte);
+       font-family: "Segoe UI", system-ui, sans-serif;
+       background: radial-gradient(circle at top, #1b2436, var(--fond) 60%) fixed var(--fond); }
+h1 { margin: 0 0 12px; font-size: 2.2rem; color: var(--accent); letter-spacing: 1px; text-shadow: 0 0 18px rgba(76,201,240,.45); }
+h2, h3, h4 { color: var(--texte); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { line-height: 1.5; }
+
+button { font: inherit; color: var(--texte); background: #222a39; border: 1px solid var(--bord); border-radius: 10px;
+         padding: 8px 14px; cursor: pointer; transition: transform .1s, border-color .15s, filter .15s; }
+button:hover:not(:disabled) { border-color: var(--accent); filter: brightness(1.15); }
+button:active:not(:disabled) { transform: scale(.96); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input { font: inherit; color: var(--texte); background: #0f131c; border: 1px solid var(--bord); border-radius: 10px; padding: 10px 12px; }
+
+/* Connexion / inscription */
+body.auth form { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto 16px; padding: 22px;
+                 background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; }
+body.auth h1 { margin-top: 10vh; }
+body.auth form button { background: var(--accent); color: #06121a; font-weight: bold; }
+body.auth p { color: var(--or); }
+
+/* Page principale */
+#tokens { color: var(--or); }
+#clic { width: 220px; height: 220px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+        border: 4px solid var(--accent); box-shadow: 0 0 30px rgba(76,201,240,.35); }
+#clic img { width: 100%; height: 100%; }
+#reset { border-color: #a04b5c; background: #3a1f28; }
+#onglets button.actif { background: var(--accent); color: #06121a; }
+#ameliorations { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 10px; }
+.amelio { background: #222a39; border-color: var(--bord); }
+.mineur { background: var(--carte); border-color: var(--bord); border-radius: 14px; }
+
+/* Jauge de progression vers le prochain point de Prestige */
+.reset-barre-wrap { width: 100%; height: 8px; margin-top: 4px; background: #0f131c; border: 1px solid var(--bord); border-radius: 999px; overflow: hidden; }
+#reset-barre-rempli { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, var(--or)); border-radius: 999px; transition: width .12s linear; }
+#reset-prochain { margin-top: 2px; font-size: .78rem; color: var(--doux); }
+
+/* Usines façon Cookie Clicker (étagères visuelles + boutique épurée) */
+.section-usines { max-width: 980px; margin: 24px auto 0; padding: 0 245px 0 16px; text-align: left; }
+.usines-entete { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.usines-entete h3 { margin: 0; }
+.usines-sous-titre { font-size: .85rem; color: var(--doux); }
+.layout-cookie { display: flex; gap: 16px; align-items: flex-start; }
+
+/* Étagères visuelles à gauche */
+.zone-etageres { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.etagere-vide { padding: 28px 16px; border: 1px dashed var(--bord); border-radius: 12px; color: var(--doux);
+                text-align: center; font-size: .9rem; background: rgba(23,28,38,.55); }
+.etagere-ligne { position: relative; min-height: 64px; padding: 12px 14px; border-radius: 12px;
+                 background: linear-gradient(180deg, #1d2433 0%, var(--carte) 100%);
+                 border: 1px solid var(--bord); box-shadow: inset 0 -6px 12px rgba(0,0,0,.45);
+                 display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow: hidden; }
+.etagere-titre { position: absolute; top: 5px; right: 10px; font-size: .7rem; text-transform: uppercase;
+                 letter-spacing: .5px; color: var(--doux); opacity: .65; pointer-events: none; }
+.etagere-item { display: inline-flex; align-items: center; justify-content: center; font-size: 1.65rem; line-height: 1;
+                filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); transition: transform .15s ease; }
+.etagere-item:hover { transform: scale(1.25) translateY(-2px); }
+.etagere-item img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--bord); }
+.etagere-surplus { font-size: .78rem; font-weight: bold; color: var(--texte); background: rgba(76,201,240,.15);
+                   border: 1px solid rgba(76,201,240,.35); padding: 3px 8px; border-radius: 999px; }
+
+/* Boutique épurée à droite */
+.liste-usines { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+.usine { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 10px 14px;
+         background: var(--carte); border: 1px solid var(--bord); border-radius: 12px;
+         color: var(--texte); text-align: left; }
+.usine:hover:not(:disabled) { border-color: var(--accent); background: #202838; }
+.usine-visuel { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+                flex-shrink: 0; font-size: 1.8rem; line-height: 1; }
+.usine-visuel img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; display: block; }
+.usine-infos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.usine-nom { font-size: .98rem; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.usine-cout { font-size: .85rem; font-weight: 600; color: #4ade80; }
+.usine:disabled .usine-cout { color: #f87171; }
+.usine-qte { font-size: 1.5rem; font-weight: 800; color: var(--doux); opacity: .55; padding-left: 6px; }
+
+/* Infobulle flottante (usines + améliorations + mini-jeux verrouillés) */
+#bulle { background: #0d111a; border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px;
+         box-shadow: 0 12px 28px rgba(0,0,0,.7); color: var(--texte); }
+#bulle .bulle-titre { display: flex; align-items: center; gap: 8px; font-size: .98rem; font-weight: bold;
+                      padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--bord); }
+#bulle .bulle-stat { color: var(--doux); }
+#bulle .bulle-stat strong { color: var(--accent); }
+#bulle .prix { color: var(--or); }
+
+#infobulle-jeu { position: fixed; z-index: 9999; pointer-events: none; display: none; max-width: 240px;
+                 padding: 9px 12px; background: #0b1120; border: 1px solid var(--or); border-radius: 10px;
+                 color: var(--texte); font-size: .82rem; line-height: 1.4; text-align: left;
+                 box-shadow: 0 10px 25px rgba(0,0,0,.75); }
+#infobulle-jeu strong { display: block; color: var(--or); margin-bottom: 3px; }
+#infobulle-jeu span { color: var(--accent); font-weight: 700; }
+
+/* Compétences */
+.comp { background: var(--carte); border-color: var(--bord); border-radius: 14px; }
+
+/* Mini-jeux */
+#jeu, #gauche, .panneau, .groupe, #stats div { background: var(--carte); border-color: var(--bord); border-radius: 14px; }
+#code { border-radius: 14px; }
+#message { color: var(--or); }
+
+/* Petits écrans */
+@media (max-width: 1000px) {
+    #ameliorations { position: static; width: auto; max-width: 420px; max-height: none; margin: 20px auto; }
+    #mineurs { padding-right: 0; }
+    .section-usines { padding: 0 16px; }
+    .layout-cookie { flex-direction: column-reverse; }
+    .liste-usines { width: 100%; }
+}
+
+/* Boutons des mini-jeux */
+.minijeux { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0; }
+.mj { padding: 12px 18px; border-radius: 12px; border: 1px solid var(--bord); background: var(--carte); font-weight: bold; }
+a.mj { color: var(--texte); border-color: var(--accent); transition: transform .1s, box-shadow .15s; }
+a.mj:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 0 14px rgba(76,201,240,.45); }
+.mj.verrou, .dock-minijeux .mj.verrou { color: var(--doux); border-style: dashed; font-weight: normal; cursor: help !important; transition: border-color .15s, color .15s, opacity .15s; }
+.mj.verrou:hover, .dock-minijeux .mj.verrou:hover { border-color: var(--or) !important; color: var(--texte); opacity: .85 !important; }
+
+/* Bouton "Lancer une session" et retour au jeu */
+body.page-bugs a[href="index.php"], body.page-cablage a[href="index.php"] { display: inline-block; padding: 8px 16px; border: 1px solid var(--bord); border-radius: 20px; background: var(--carte); }
+#start { font-size: 1.15rem; font-weight: bold; padding: 14px 34px; border: 0; border-radius: 30px; color: #06121a; background: linear-gradient(90deg, #4cc9f0, #80ffdb); box-shadow: 0 0 20px rgba(76,201,240,.4); }
+
+/* Chasse aux bugs : façon éditeur de code */
+body.page-bugs h1 { color: #80ffa8; text-shadow: 0 0 18px rgba(128,255,168,.5); }
+body.page-bugs #jeu { max-width: 800px; padding: 0; overflow: hidden; border: 1px solid #30363d; border-radius: 14px; background: #0d1117; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+body.page-bugs #jeu::before { content: "● ● ●   debug.session"; display: block; text-align: left; padding: 10px 16px; background: #1f2630; color: var(--doux); font-family: Consolas, monospace; font-size: .85rem; }
+body.page-bugs #info { margin: 0; padding: 10px 16px; font-weight: bold; color: #80ffa8; }
+body.page-bugs #barre { margin: 0 16px 10px; background: #21262d; }
+body.page-bugs #temps { background: linear-gradient(90deg, #80ffa8, #4cc9f0); }
+body.page-bugs #code { border: 0; border-top: 1px solid #30363d; border-radius: 0; background: #0d1117; color: #c9d1d9; counter-reset: ligne; }
+body.page-bugs #code.erreur { background: #35141a; }
+body.page-bugs #code > div::before { counter-increment: ligne; content: counter(ligne); display: inline-block; width: 2.5em; margin-right: 14px; text-align: right; color: #484f58; }
+body.page-bugs #code > div:hover { background: #161b22; }
+
+/* Câblage réseau : façon baie de brassage */
+body.page-cablage h1 { color: var(--or); text-shadow: 0 0 18px rgba(255,200,87,.5); }
+body.page-cablage #jeu { max-width: 820px; padding: 18px 30px; border: 2px solid #3d4656; border-left-width: 14px; border-right-width: 14px; border-radius: 12px; background: #10141c; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+body.page-cablage #infos span { padding: 6px 14px; border: 1px solid var(--bord); border-radius: 20px; background: var(--carte); }
+body.page-cablage #infos b { color: var(--or); }
+body.page-cablage #barre { height: 10px; border-radius: 5px; }
+body.page-cablage #barre div { background: linear-gradient(90deg, #ffc857, #ff7a59); }
+body.page-cablage #scene { margin: 10px 0; border-radius: 12px; background-color: #0a0d13; background-image: linear-gradient(#171d29 1px, transparent 1px), linear-gradient(90deg, #171d29 1px, transparent 1px); background-size: 24px 24px; }
+body.page-cablage #btn-valider { padding: 12px 28px; font-weight: bold; background: #1f5f3a; border-color: #3ddc84; }
